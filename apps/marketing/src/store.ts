@@ -6732,7 +6732,7 @@ export class PgMarketingStore implements MarketingStore {
     const existingFiatPayout = input.taskId ? await this.findFiatPayout(tx, input.taskId) : undefined;
     if (
       input.idempotencyKey.startsWith(FIAT_CORRELATION_PREFIX) ||
-      (existingFiatPayout && !(input.entryType === "refund" && existingFiatPayout.state === "paid"))
+      (existingFiatPayout && !(input.entryType === "refund" && existingFiatPayout.state === "settled"))
     ) {
       throw new PolicyViolationError("FIAT_PAYOUT_EXISTS", "inv_budget_never_exceeded", "Use the fiat payout settlement path.");
     }
